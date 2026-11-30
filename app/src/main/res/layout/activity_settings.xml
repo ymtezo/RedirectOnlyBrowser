@@ -161,6 +161,37 @@
             android:textSize="12sp" />
 
         <EditText
+            android:id="@+id/import_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:inputType="textUri"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:importantForAutofill="no"
+            android:hint="@string/import_url_hint" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_import_url"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="@string/import_url_button" />
+
+            <Button
+                android:id="@+id/button_import_file"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="@string/import_file_button" />
+        </LinearLayout>
+
+        <EditText
             android:id="@+id/import_rules"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -110,6 +110,21 @@ class AbpConverterTest {
     }
 
     @Test
+    fun hashCommentsAreIgnoredButCosmeticRulesAreNot() {
+        val r = convert(
+            """
+            # hosts file comment
+            #comment without space
+            ##.global-ad
+            0.0.0.0 ads.example.com
+            """
+        )
+        assertEquals(listOf("ads.example.com"), r.blockRules)
+        assertEquals(listOf("*##.global-ad"), r.cosmeticRules)
+        assertTrue(r.skipped.isEmpty())
+    }
+
+    @Test
     fun hostsFileLinesBecomeHostRules() {
         val r = convert(
             """

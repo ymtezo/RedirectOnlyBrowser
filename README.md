@@ -29,6 +29,8 @@ Chromium ベース（端末の Android System WebView を利用）／Kotlin。
 
 プリセットを切り替えるとルール欄がそのプリセットの内容に置き換わります。手で編集して保存するとカスタム扱いになり、プリセットの更新には追従しません（「Reset to defaults」で戻せます）。
 
+外部のルールリストも取り込めます。設定画面の「Import rules」で https の URL を入力して「Import from URL」、端末内のテキストファイルを「Import from file」で選ぶか、本文を貼り付けて「Convert & append」を押します。形式は自動判別され、プリセットと同じ RedirectOnly 形式の行はそのまま、Adblock Plus / uBlock 形式（EasyList・AdGuard・hosts ファイルなど）は [`AbpConverter`](app/src/main/java/com/ymtezo/redirectonly/AbpConverter.kt) で変換してから入ります（判別・取り込みは [`RuleImporter`](app/src/main/java/com/ymtezo/redirectonly/RuleImporter.kt)）。取り込んだルールはルール欄の `# --- imported: <取得元> ---` 区間に入り、同じ URL・同じファイル名を再インポートするとその区間だけが置き換わり（ルールが無くなった区分の区間は消えます。貼り付けは毎回別区間）、手で書いたルールは消えません。保存すると手編集と同じくカスタム扱いになります。http の URL と 4 MB を超えるリストは受け付けません。
+
 ## ルール構文
 
 設定画面で編集できます。既定値は [`app/src/main/res/raw/default_block_rules.txt`](app/src/main/res/raw/default_block_rules.txt)。
@@ -63,7 +65,7 @@ TikTok・X・Snap・Pinterest・LinkedIn・Reddit の計測系、各社アドネ
 
 ## フィルタリストのインポート（ABP/uBlock 構文）
 
-設定画面下部の「Import filter list」にフィルタリスト本文を貼ると、
+設定画面下部の「Import rules」にフィルタリストの URL・ファイル・本文を渡すと、
 [`AbpConverter`](app/src/main/java/com/ymtezo/redirectonly/AbpConverter.kt) が
 RedirectOnly 構文へ変換してルール欄に追記します。EasyList / EasyPrivacy /
 AdGuard / hagezi / uAssets などのテキストがそのまま使えます。
