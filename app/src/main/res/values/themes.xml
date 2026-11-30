@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RedirectOnly" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/toolbar</item>
+        <item name="colorPrimaryDark">@color/toolbar_dark</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+</resources>

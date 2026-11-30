@@ -1,0 +1,212 @@
+# RedirectOnly default block rules
+# ---------------------------------------------------------------------------
+# Syntax: one rule per line, "#" starts a comment.
+#   *://*.google.com/search*   glob over the whole URL ("*" = anything)
+#   example.com                bare host -> *://*.example.com/*
+#   @@<pattern>                exception (allow), wins over block rules
+#   /regex/                    raw regular expression
+# Rules are scheme agnostic: http://, https://, ftp:// ... all match.
+# ---------------------------------------------------------------------------
+
+# --- Search engines: query pages -------------------------------------------
+*://*.google.*/search*
+*://*.google.*/webhp*
+*://*.google.*/imghp*
+*://*.google.*/#q=*
+*://*.google.*/?q=*
+*://*.bing.com/search*
+*://*.bing.com/images/search*
+*://search.yahoo.com/*
+*://search.yahoo.co.jp/*
+*://*.duckduckgo.com/*
+duckduckgo.com
+*://*.baidu.com/s*
+*://yandex.*/search*
+*://search.brave.com/*
+*://*.ecosia.org/search*
+*://*.startpage.com/*
+*://*.qwant.com/*
+*://*.mojeek.com/search*
+*://*.lycos.com/*
+*://*.ask.com/web*
+*://*.aol.com/search*
+*://*.naver.com/search*
+*://*.perplexity.ai/*
+*://*.you.com/*
+*://*.phind.com/*
+
+# --- Search-ish surfaces of big sites --------------------------------------
+*://*.youtube.com/results*
+*://*.twitter.com/search*
+*://*.x.com/search*
+*://*.reddit.com/search*
+*://*.amazon.*/s?*
+*://*.amazon.*/s/*
+
+# --- Recommendation feeds / infinite scroll --------------------------------
+*://*.youtube.com/
+*://*.youtube.com/?*
+*://*.youtube.com/feed/*
+*://*.youtube.com/shorts/*
+*://*.youtube.com/gaming*
+*://*.youtube.com/trending*
+*://*.tiktok.com/*
+*://*.instagram.com/
+*://*.instagram.com/explore/*
+*://*.instagram.com/reels/*
+*://*.facebook.com/
+*://*.facebook.com/?*
+*://*.facebook.com/watch*
+*://*.facebook.com/reel/*
+*://*.x.com/home
+*://*.twitter.com/home
+*://*.x.com/explore*
+*://*.twitter.com/explore*
+*://*.reddit.com/
+*://*.reddit.com/r/all*
+*://*.reddit.com/r/popular*
+*://*.reddit.com/best*
+*://*.threads.net/
+*://*.threads.com/
+*://*.pinterest.*/
+*://*.pinterest.*/ideas/*
+*://*.linkedin.com/feed*
+*://*.twitch.tv/
+*://*.twitch.tv/directory*
+
+# --- News / "for you" walls ------------------------------------------------
+*://news.google.com/*
+*://news.yahoo.co.jp/*
+*://*.msn.com/*
+*://*.smartnews.com/*
+*://*.flipboard.com/*
+*://*.buzzfeed.com/*
+*://*.9gag.com/*
+*://*.gunosy.com/*
+
+# --- Adult ------------------------------------------------------------------
+*://*.missav.*/*
+*://*.missav.com/*
+*://*.missav.ws/*
+*://*.missav.ai/*
+
+# --- Trackers / ad networks ------------------------------------------------
+# Blocked at the network layer: these hosts never deliver content you asked
+# for -- they only observe, measure or profile (pixels, SDKs, attribution,
+# ad exchanges). Blocking here also cuts data flow to Meta & friends inside
+# otherwise-allowed pages.
+
+# Meta (Facebook/Instagram/Threads)
+connect.facebook.net
+pixel.facebook.com
+graph.facebook.com
+facebook.net
+fbsbx.com
+*://*.facebook.com/tr*
+
+# Google ads / analytics
+doubleclick.net
+googlesyndication.com
+googletagservices.com
+googleadservices.com
+google-analytics.com
+googletagmanager.com
+*://analytics.google.com/*
+*://pagead*.google.*/*
+
+# X / Twitter
+ads-twitter.com
+*://analytics.twitter.com/*
+*://ads-api.twitter.com/*
+
+# TikTok / ByteDance
+*://analytics.tiktok.com/*
+*://ads.tiktok.com/*
+*://business-api.tiktok.com/*
+mon.tiktokv.com
+isnssdk.com
+
+# Snapchat / Pinterest / LinkedIn / Reddit / Microsoft
+*://tr.snapchat.com/*
+*://ads.snapchat.com/*
+*://ct.pinterest.com/*
+*://analytics.pinterest.com/*
+*://snap.licdn.com/*
+*://px.ads.linkedin.com/*
+*://ads.linkedin.com/*
+*://alb.reddit.com/*
+*://events.reddit.com/*
+*://bat.bing.com/*
+clarity.ms
+
+# Yahoo / Amazon
+*://ads.yahoo.com/*
+*://analytics.yahoo.com/*
+advertising.com
+amazon-adsystem.com
+
+# Ad exchanges / recommendation widgets
+criteo.com
+criteo.net
+taboola.com
+outbrain.com
+revcontent.com
+mgid.com
+zergnet.com
+adnxs.com
+rubiconproject.com
+pubmatic.com
+openx.net
+indexww.com
+casalemedia.com
+smartadserver.com
+adform.net
+adsrvr.org
+adcolony.com
+applovin.com
+mopub.com
+inmobi.com
+*://unityads.unity3d.com/*
+
+# Mobile attribution / product analytics / session replay
+appsflyer.com
+adjust.com
+kochava.com
+singular.net
+branch.io
+hotjar.com
+mouseflow.com
+fullstory.com
+mixpanel.com
+amplitude.com
+segment.io
+scorecardresearch.com
+quantserve.com
+chartbeat.com
+parse.ly
+statcounter.com
+
+# --- Exceptions: single pieces of content stay reachable -------------------
+@@*://*.youtube.com/watch*
+@@*://*.youtube.com/embed/*
+@@*://youtu.be/*
+@@*://*.instagram.com/p/*
+@@*://*.instagram.com/tv/*
+@@*://*.reddit.com/r/*/comments/*
+@@*://*.linkedin.com/in/*
+@@*://*.linkedin.com/posts/*
+@@*://*.linkedin.com/jobs/view/*
+@@*://docs.google.com/*
+@@*://drive.google.com/*
+@@*://mail.google.com/*
+@@*://calendar.google.com/*
+@@*://meet.google.com/*
+@@*://accounts.google.com/*
+@@*://maps.google.*/*
+@@*://*.google.com/maps*
+@@*://translate.google.*/*
+@@*://*.google.com/recaptcha/*
+@@*://*.gstatic.com/*
+@@*://*.googleapis.com/*
+@@*://*.googleusercontent.com/*
+@@*://*.google.com/url?*

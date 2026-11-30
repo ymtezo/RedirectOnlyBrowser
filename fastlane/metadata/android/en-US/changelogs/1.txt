@@ -1,0 +1,1 @@
+First release: link-only browsing, no launcher entry, search engines and recommendation feeds blocked, loose/standard/strict presets, non-HTTPS scheme handling.

@@ -1,0 +1,48 @@
+# RedirectOnly block rules -- preset "loose"
+# Only search engines and their query pages. Feeds are left alone.
+# Syntax: see default_block_rules.txt
+
+*://*.google.*/search*
+*://*.google.*/webhp*
+*://*.google.*/imghp*
+*://*.google.*/#q=*
+*://*.google.*/?q=*
+*://*.bing.com/search*
+*://*.bing.com/images/search*
+*://search.yahoo.com/*
+*://search.yahoo.co.jp/*
+*://*.duckduckgo.com/*
+duckduckgo.com
+*://*.baidu.com/s*
+*://yandex.*/search*
+*://search.brave.com/*
+*://*.ecosia.org/search*
+*://*.startpage.com/*
+*://*.qwant.com/*
+*://*.mojeek.com/search*
+*://*.ask.com/web*
+*://*.aol.com/search*
+*://*.naver.com/search*
+*://*.perplexity.ai/*
+*://*.you.com/*
+*://*.phind.com/*
+*://*.youtube.com/results*
+*://*.twitter.com/search*
+*://*.x.com/search*
+*://*.reddit.com/search*
+
+# Google services must keep working
+@@*://docs.google.com/*
+@@*://drive.google.com/*
+@@*://mail.google.com/*
+@@*://calendar.google.com/*
+@@*://meet.google.com/*
+@@*://accounts.google.com/*
+@@*://maps.google.*/*
+@@*://*.google.com/maps*
+@@*://translate.google.*/*
+@@*://*.google.com/recaptcha/*
+@@*://*.gstatic.com/*
+@@*://*.googleapis.com/*
+@@*://*.googleusercontent.com/*
+@@*://*.google.com/url?*

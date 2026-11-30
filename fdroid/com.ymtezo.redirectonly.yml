@@ -1,0 +1,27 @@
+# F-Droid build recipe for RedirectOnly. Kept here for review; to publish, copy it
+# to metadata/com.ymtezo.redirectonly.yml in a fork of
+# https://gitlab.com/fdroid/fdroiddata and open a merge request.
+# See RELEASING.md for the full procedure.
+Categories:
+  - Internet
+License: MIT
+AuthorName: ymtezo
+SourceCode: https://github.com/ymtezo/RedirectOnlyBrowser
+IssueTracker: https://github.com/ymtezo/RedirectOnlyBrowser/issues
+Changelog: https://github.com/ymtezo/RedirectOnlyBrowser/blob/HEAD/CHANGELOG.md
+
+RepoType: git
+Repo: https://github.com/ymtezo/RedirectOnlyBrowser.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1

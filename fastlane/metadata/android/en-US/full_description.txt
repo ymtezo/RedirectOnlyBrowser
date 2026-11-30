@@ -1,0 +1,30 @@
+RedirectOnly is a browser that only shows links other apps hand to it.
+
+It has no launcher icon, no address bar and no search box, so there is no way to
+start it yourself and drift into searching or browsing recommendations. Tap a
+link in a messenger, mail client or any other app and RedirectOnly renders that
+page. When the page is done, so are you.
+
+Features
+
+* No launcher entry: the app cannot be started by tapping an icon. It only
+  reacts to links sent by other apps.
+* No address bar and no search box: the entry points to "just search something"
+  do not exist.
+* Blocks search engines and recommendation feeds using an editable rule list.
+  Google, Bing, Yahoo, DuckDuckGo and friends, plus YouTube home/Shorts,
+  X home, TikTok, Reddit r/all and news feeds are blocked by default, while
+  single pieces of content such as a YouTube watch page still open.
+* Three strictness presets (loose / standard / strict) that you can switch
+  between, and every rule can be edited by hand.
+* Cosmetic (CSS) rules remove "related content" and infinite-scroll sections
+  from pages that are allowed.
+* Handles more than HTTPS: plain HTTP (optionally upgraded to HTTPS first),
+  FTP, data: and about:. tel:, mailto:, geo:, market: and intent:// links are
+  passed to the app that handles them. file:// and content:// are rejected
+  unless you enable them.
+* Uses the system WebView, so there is no bundled browser engine and the app
+  stays small.
+
+Settings can be opened from the browser's overflow menu, or with
+"redirectonly://settings".

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RedirectOnly</string>
+    <string name="settings_title">RedirectOnly settings</string>
+
+    <string name="action_reload">Reload</string>
+    <string name="action_share">Share link</string>
+    <string name="action_copy">Copy link</string>
+    <string name="action_open_external">Open in another app</string>
+    <string name="action_block_host">Block this site</string>
+
+    <string name="blocked_title">Blocked</string>
+    <string name="blocked_message">This page is a search engine or a recommendation feed, so RedirectOnly will not open it.</string>
+    <string name="blocked_toast">Blocked by a rule</string>
+    <string name="host_blocked">Added rule: %1$s</string>
+
+    <string name="no_url_title">No link to open</string>
+    <string name="no_url_body">RedirectOnly has no launcher icon and no address bar on purpose. It only shows links that another app hands to it.</string>
+    <string name="unsupported_title">Unsupported link</string>
+    <string name="local_blocked_title">Local file blocked</string>
+    <string name="local_blocked_body">file:// and content:// links are blocked. Enable them in settings if you really need them.</string>
+    <string name="no_app_for_link">No app can handle this link</string>
+    <string name="downloading">Downloading…</string>
+    <string name="copied">Link copied</string>
+
+    <string name="strictness_label">Blocking strength</string>
+    <string name="strictness_loose">Loose — search engines only</string>
+    <string name="strictness_standard">Standard — search engines + feeds (default)</string>
+    <string name="strictness_strict">Strict — whole distraction sites</string>
+    <string name="strictness_loose_hint">Blocks search engines and search pages. Feeds such as the YouTube home stay reachable.</string>
+    <string name="strictness_standard_hint">Blocks search engines and recommendation feeds (YouTube home/Shorts, X home, TikTok, news walls). Single pieces of content such as a YouTube watch page still open.</string>
+    <string name="strictness_strict_hint">Blocks YouTube, X, Instagram, TikTok, Reddit and friends entirely — no single-video or single-post exceptions.</string>
+    <string name="strictness_customized">%1$s\n(Rules were hand edited; press “Reset to defaults” to follow the preset again.)</string>
+
+    <string name="toggle_js">Enable JavaScript</string>
+    <string name="toggle_cosmetic">Hide recommendation widgets on allowed pages</string>
+    <string name="toggle_upgrade_http">Try https first for http links (falls back to http)</string>
+    <string name="toggle_local_schemes">Allow file:// and content:// links</string>
+    <string name="toggle_force_dark">Dark mode for web pages</string>
+
+    <string name="perm_request_title">Permission request</string>
+    <string name="perm_request_message">%1$s wants to use your camera or microphone.</string>
+    <string name="geo_request_title">Location request</string>
+    <string name="geo_request_message">%1$s wants to know your location.</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Deny</string>
+
+    <string name="data_label">Browsing data</string>
+    <string name="data_help">Cookies, site storage, cache and the back history in this browser.</string>
+    <string name="clear_data_button">Clear browsing data</string>
+    <string name="clear_data_title">Clear browsing data?</string>
+    <string name="clear_data_message">This signs you out of sites and removes cookies, site storage, cache and history. Rules and settings are kept.</string>
+    <string name="data_cleared">Browsing data cleared</string>
+    <string name="clear">Clear</string>
+    <string name="block_rules_label">Block rules</string>
+    <string name="block_rules_help">One rule per line. # = comment. Examples: *://*.google.com/search*, example.com, @@*://*.youtube.com/watch* (allow), /regex/</string>
+    <string name="cosmetic_rules_label">Hide rules (CSS)</string>
+    <string name="cosmetic_rules_help">host-glob##css-selector, e.g. *.youtube.com##ytd-watch-next-secondary-results-renderer</string>
+    <string name="import_label">Import filter list (ABP / uBlock syntax)</string>
+    <string name="import_help">Paste a filter list below (EasyList, AdGuard, hagezi, uAssets…). ||domain^, @@ exceptions and host##css rules are converted to RedirectOnly syntax; rules we cannot express are skipped. Converted rules are appended to the editors above — press Save to keep them.</string>
+    <string name="import_hint">||doubleclick.net^&#10;example.com##.ad&#10;@@||allowed.example.org^</string>
+    <string name="import_button">Convert &amp; append</string>
+    <string name="import_done">Imported %1$d block + %2$d cosmetic rules (%3$d skipped)</string>
+
+    <string name="save">Save</string>
+    <string name="reset_defaults">Reset to defaults</string>
+    <string name="rules_saved">Saved (%1$d rules)</string>
+    <string name="rules_reset">Rules reset to defaults</string>
+
+    <string name="block_page_html"><![CDATA[<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#141414;color:#F3F4F6;font-family:sans-serif;display:flex;align-items:center;justify-content:center}main{max-width:32rem;padding:2rem;text-align:left}h1{font-size:1.25rem;color:#F53B3A;margin:0 0 .75rem}p{color:#C7D2FE;line-height:1.6;margin:0 0 1rem}code{display:block;word-break:break-all;background:#181A19;border:1px solid #2E2E2E;border-radius:6px;padding:.6rem;color:#9CA3AF;font-size:.8rem;margin-bottom:.6rem}</style></head><body><main><h1>{title}</h1><p>{message}</p><code>{url}</code><p style="font-size:.8rem;color:#9CA3AF">rule: {rule}</p></main></body></html>]]></string>
+
+    <string name="info_page_html"><![CDATA[<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#141414;color:#F3F4F6;font-family:sans-serif;display:flex;align-items:center;justify-content:center}main{max-width:32rem;padding:2rem}h1{font-size:1.25rem;margin:0 0 .75rem;color:#7A84FF}p{color:#C7D2FE;line-height:1.6;word-break:break-all}</style></head><body><main><h1>{title}</h1><p>{body}</p></main></body></html>]]></string>
+</resources>

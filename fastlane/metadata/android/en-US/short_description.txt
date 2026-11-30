@@ -1,0 +1,1 @@
+Shows only the links other apps send it. No launcher icon, no search.

@@ -1,0 +1,15 @@
+# RedirectOnly default hide rules: <host-glob>##<css selectors>
+# These only apply to pages that are NOT blocked, to strip the
+# "you may also like" surfaces from a page you opened on purpose.
+
+*.youtube.com##ytd-watch-next-secondary-results-renderer, #related, ytd-reel-shelf-renderer, ytd-compact-video-renderer, #end.ytd-masthead, ytd-mini-guide-renderer, #guide-content
+m.youtube.com##ytm-item-section-renderer[data-content-type="related"], ytm-pivot-bar-renderer
+*.x.com##[aria-label="Timeline: Trending now"], [data-testid="sidebarColumn"] [aria-label*="Trend"], [data-testid="UserCell"]
+*.twitter.com##[aria-label="Timeline: Trending now"], [data-testid="sidebarColumn"] [aria-label*="Trend"]
+*.reddit.com##shreddit-comments-page-ad, [data-testid="frontpage-sidebar"], .subgrid-container aside
+*.instagram.com##[aria-label="Explore"], [aria-label="Reels"]
+*.linkedin.com##.scaffold-layout__aside, .feed-follows-module
+*.amazon.co.jp##[data-cel-widget*="sims"], [data-cel-widget*="similarities"], #rhf, #sp_detail
+*.amazon.com##[data-cel-widget*="sims"], [data-cel-widget*="similarities"], #rhf, #sp_detail
+*.nytimes.com##section[data-testid="recirculation"]
+*.yahoo.co.jp##[class*="Recommend"], [class*="recommend"]
