@@ -93,7 +93,9 @@ class SettingsActivity : AppCompatActivity() {
         val field = findViewById<EditText>(R.id.import_rules)
         val input = field.text.toString()
         if (input.isBlank()) return
-        if (applyImport(getString(R.string.import_source_pasted), input)) field.setText("")
+        // Each paste is its own source, so a second paste does not replace the first.
+        val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT).format(java.util.Date())
+        if (applyImport(getString(R.string.import_source_pasted, stamp), input)) field.setText("")
     }
 
     private fun importFromUrl() {
@@ -136,13 +138,17 @@ class SettingsActivity : AppCompatActivity() {
             toast(getString(R.string.import_nothing))
             return false
         }
-        if (result.blockRules.isNotEmpty()) {
-            blockRules.setText(RuleImporter.mergeSection(blockRules.text.toString(), source, result.blockRules))
+        // Merge both editors even when one category is empty, so a re-import
+        // also drops the stale section of rules the source no longer ships.
+        val oldBlock = blockRules.text.toString()
+        val newBlock = RuleImporter.mergeSection(oldBlock, source, result.blockRules)
+        if (newBlock != oldBlock) {
+            blockRules.setText(newBlock)
             updateHint(strictnessFor(strictnessGroup.checkedRadioButtonId), customized = true)
         }
-        if (result.cosmeticRules.isNotEmpty()) {
-            cosmeticRules.setText(RuleImporter.mergeSection(cosmeticRules.text.toString(), source, result.cosmeticRules))
-        }
+        val oldCosmetic = cosmeticRules.text.toString()
+        val newCosmetic = RuleImporter.mergeSection(oldCosmetic, source, result.cosmeticRules)
+        if (newCosmetic != oldCosmetic) cosmeticRules.setText(newCosmetic)
         val format = getString(
             if (result.format == RuleImporter.Format.ABP) R.string.import_format_abp else R.string.import_format_plain
         )

@@ -131,6 +131,14 @@ class RuleImporterTest {
     }
 
     @Test
+    fun reimportWithNoRulesForCategoryDropsStaleSection() {
+        val src = "https://l.example/a.txt"
+        val first = RuleImporter.mergeSection("mine.example.com##.x", src, listOf("example.com##.stale"))
+        val second = RuleImporter.mergeSection(first, src, emptyList())
+        assertEquals("mine.example.com##.x", second)
+    }
+
+    @Test
     fun mergeSkipsRulesAlreadyPresentOutsideSection() {
         val merged = RuleImporter.mergeSection("dup.example.com", "src", listOf("dup.example.com", "new.example.com"))
         assertEquals(1, Regex("dup\\.example\\.com").findAll(merged).count())

@@ -57,13 +57,13 @@
     <string name="cosmetic_rules_label">Hide rules (CSS)</string>
     <string name="cosmetic_rules_help">host-glob##css-selector, e.g. *.youtube.com##ytd-watch-next-secondary-results-renderer</string>
     <string name="import_label">Import rules (URL / file / paste)</string>
-    <string name="import_help">Load a rule list from an https URL, a file, or paste it below. The format is detected automatically: RedirectOnly rule lines (like the presets) are taken as-is, Adblock Plus / uBlock lists (EasyList, AdGuard, hagezi, hosts files…) are converted and rules we cannot express are skipped. Rules go into an “imported” section of the editors above — importing the same source again replaces that section. Press Save to keep them.</string>
+    <string name="import_help">Load a rule list from an https URL, a file, or paste it below. The format is detected automatically: RedirectOnly rule lines (like the presets) are taken as-is, Adblock Plus / uBlock lists (EasyList, AdGuard, hagezi, hosts files…) are converted and rules we cannot express are skipped. Rules go into an “imported” section of the editors above — importing the same URL or file again replaces that section. Press Save to keep them.</string>
     <string name="import_url_hint">https://example.com/filters.txt</string>
     <string name="import_url_button">Import from URL</string>
     <string name="import_file_button">Import from file</string>
     <string name="import_hint">||doubleclick.net^&#10;example.com##.ad&#10;@@||allowed.example.org^</string>
     <string name="import_button">Convert &amp; append</string>
-    <string name="import_source_pasted">pasted list</string>
+    <string name="import_source_pasted">pasted list %1$s</string>
     <string name="import_format_plain">RedirectOnly rules</string>
     <string name="import_format_abp">Adblock Plus list</string>
     <string name="import_done">%1$s: imported %2$d block + %3$d hide rules (%4$d skipped)</string>
