@@ -63,6 +63,8 @@ object AbpConverter {
         ":if(", ":if-not(", ":others", "script:has", "script:contains",
     )
 
+    private val COSMETIC_MARKERS = listOf("#@#", "#?#", "#$#", "#%#", "##")
+
     fun convert(input: String): Result = convert(input.lines())
 
     fun convert(lines: List<String>): Result {
@@ -74,9 +76,11 @@ object AbpConverter {
         for (raw in lines) {
             val line = raw.trim()
             if (line.isEmpty() || line.startsWith("!") || line.startsWith("[")) continue
+            // "# ..." comments (hosts files, hagezi) — but not "##css" / "#@#" etc.
+            if (line.startsWith("#") && COSMETIC_MARKERS.none { line.startsWith(it) }) continue
 
             // --- cosmetic / element rules ---
-            val cosmeticMarker = listOf("#@#", "#?#", "#$#", "#%#", "##")
+            val cosmeticMarker = COSMETIC_MARKERS
                 .firstOrNull { line.contains(it) }
             if (cosmeticMarker != null) {
                 if (cosmeticMarker != "##") { skipped += line; continue }

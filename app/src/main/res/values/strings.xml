@@ -56,11 +56,21 @@
     <string name="block_rules_help">One rule per line. # = comment. Examples: *://*.google.com/search*, example.com, @@*://*.youtube.com/watch* (allow), /regex/</string>
     <string name="cosmetic_rules_label">Hide rules (CSS)</string>
     <string name="cosmetic_rules_help">host-glob##css-selector, e.g. *.youtube.com##ytd-watch-next-secondary-results-renderer</string>
-    <string name="import_label">Import filter list (ABP / uBlock syntax)</string>
-    <string name="import_help">Paste a filter list below (EasyList, AdGuard, hagezi, uAssets…). ||domain^, @@ exceptions and host##css rules are converted to RedirectOnly syntax; rules we cannot express are skipped. Converted rules are appended to the editors above — press Save to keep them.</string>
+    <string name="import_label">Import rules (URL / file / paste)</string>
+    <string name="import_help">Load a rule list from an https URL, a file, or paste it below. The format is detected automatically: RedirectOnly rule lines (like the presets) are taken as-is, Adblock Plus / uBlock lists (EasyList, AdGuard, hagezi, hosts files…) are converted and rules we cannot express are skipped. Rules go into an “imported” section of the editors above — importing the same source again replaces that section. Press Save to keep them.</string>
+    <string name="import_url_hint">https://example.com/filters.txt</string>
+    <string name="import_url_button">Import from URL</string>
+    <string name="import_file_button">Import from file</string>
     <string name="import_hint">||doubleclick.net^&#10;example.com##.ad&#10;@@||allowed.example.org^</string>
     <string name="import_button">Convert &amp; append</string>
-    <string name="import_done">Imported %1$d block + %2$d cosmetic rules (%3$d skipped)</string>
+    <string name="import_source_pasted">pasted list</string>
+    <string name="import_format_plain">RedirectOnly rules</string>
+    <string name="import_format_abp">Adblock Plus list</string>
+    <string name="import_done">%1$s: imported %2$d block + %3$d hide rules (%4$d skipped)</string>
+    <string name="import_downloading">Downloading %1$s…</string>
+    <string name="import_bad_url">Only https:// URLs can be imported</string>
+    <string name="import_failed">Import failed: %1$s</string>
+    <string name="import_nothing">No usable rules found</string>
 
     <string name="save">Save</string>
     <string name="reset_defaults">Reset to defaults</string>

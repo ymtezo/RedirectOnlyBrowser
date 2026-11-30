@@ -1,6 +1,9 @@
 package com.ymtezo.redirectonly
 
+import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.webkit.CookieManager
 import android.webkit.WebStorage
 import android.webkit.WebView
@@ -10,6 +13,7 @@ import android.widget.EditText
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 
@@ -29,6 +33,11 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var upgradeToggle: CheckBox
     private lateinit var localToggle: CheckBox
     private lateinit var darkToggle: CheckBox
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) importFromFile(uri)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,7 +72,11 @@ class SettingsActivity : AppCompatActivity() {
         darkToggle.isChecked = store.forceDark
         updateHint(store.strictness, store.isCustomRules)
 
-        findViewById<Button>(R.id.button_import).setOnClickListener { importFilterList() }
+        findViewById<Button>(R.id.button_import).setOnClickListener { importPasted() }
+        findViewById<Button>(R.id.button_import_url).setOnClickListener { importFromUrl() }
+        findViewById<Button>(R.id.button_import_file).setOnClickListener {
+            pickFile.launch(arrayOf("text/*", "application/octet-stream"))
+        }
         findViewById<Button>(R.id.button_save).setOnClickListener { save() }
         findViewById<Button>(R.id.button_reset).setOnClickListener {
             store.resetBlockRules()
@@ -76,24 +89,72 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Button>(R.id.button_clear_data).setOnClickListener { confirmClearData() }
     }
 
-    /** Convert a pasted ABP/uBlock list and append the result to the editors. */
-    private fun importFilterList() {
-        val input = findViewById<EditText>(R.id.import_rules).text.toString()
+    private fun importPasted() {
+        val field = findViewById<EditText>(R.id.import_rules)
+        val input = field.text.toString()
         if (input.isBlank()) return
-        val result = AbpConverter.convert(input)
+        if (applyImport(getString(R.string.import_source_pasted), input)) field.setText("")
+    }
+
+    private fun importFromUrl() {
+        val field = findViewById<EditText>(R.id.import_url)
+        val url = field.text.toString().trim()
+        if (!RuleImporter.isAllowedUrl(url)) {
+            toast(getString(R.string.import_bad_url))
+            return
+        }
+        toast(getString(R.string.import_downloading, url))
+        Thread {
+            val text = runCatching { RuleImporter.download(url) }
+            mainHandler.post {
+                if (isFinishing || isDestroyed) return@post
+                text.onSuccess { applyImport(url, it) }
+                    .onFailure { toast(getString(R.string.import_failed, it.message ?: it.javaClass.simpleName)) }
+            }
+        }.start()
+    }
+
+    private fun importFromFile(uri: Uri) {
+        val name = uri.lastPathSegment ?: uri.toString()
+        Thread {
+            val text = runCatching {
+                contentResolver.openInputStream(uri)?.use { RuleImporter.readCapped(it) }
+                    ?: throw java.io.IOException("cannot open file")
+            }
+            mainHandler.post {
+                if (isFinishing || isDestroyed) return@post
+                text.onSuccess { applyImport(name, it) }
+                    .onFailure { toast(getString(R.string.import_failed, it.message ?: it.javaClass.simpleName)) }
+            }
+        }.start()
+    }
+
+    /** Detect the format, convert and merge into the editors. Returns false when nothing was usable. */
+    private fun applyImport(source: String, text: String): Boolean {
+        val result = RuleImporter.convert(text)
+        if (result.blockRules.isEmpty() && result.cosmeticRules.isEmpty()) {
+            toast(getString(R.string.import_nothing))
+            return false
+        }
         if (result.blockRules.isNotEmpty()) {
-            blockRules.append("\n# --- imported filter list ---\n" + result.blockRules.joinToString("\n"))
+            blockRules.setText(RuleImporter.mergeSection(blockRules.text.toString(), source, result.blockRules))
+            updateHint(strictnessFor(strictnessGroup.checkedRadioButtonId), customized = true)
         }
         if (result.cosmeticRules.isNotEmpty()) {
-            cosmeticRules.append("\n# --- imported filter list ---\n" + result.cosmeticRules.joinToString("\n"))
+            cosmeticRules.setText(RuleImporter.mergeSection(cosmeticRules.text.toString(), source, result.cosmeticRules))
         }
-        findViewById<EditText>(R.id.import_rules).setText("")
+        val format = getString(
+            if (result.format == RuleImporter.Format.ABP) R.string.import_format_abp else R.string.import_format_plain
+        )
         Toast.makeText(
             this,
-            getString(R.string.import_done, result.blockRules.size, result.cosmeticRules.size, result.skipped.size),
+            getString(R.string.import_done, format, result.blockRules.size, result.cosmeticRules.size, result.skipped.size),
             Toast.LENGTH_LONG
         ).show()
+        return true
     }
+
+    private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 
     private fun confirmClearData() {
         AlertDialog.Builder(this)
