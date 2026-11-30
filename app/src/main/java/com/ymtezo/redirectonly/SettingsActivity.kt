@@ -4,6 +4,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.OpenableColumns
 import android.webkit.CookieManager
 import android.webkit.WebStorage
 import android.webkit.WebView
@@ -117,7 +118,9 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun importFromFile(uri: Uri) {
-        val name = uri.lastPathSegment ?: uri.toString()
+        // The display name is stable; the document id in the URI is not
+        // (Downloads may hand out raw:/path first and msf:<id> later).
+        val name = "file: " + (displayName(uri) ?: uri.lastPathSegment ?: uri.toString())
         Thread {
             val text = runCatching {
                 contentResolver.openInputStream(uri)?.use { RuleImporter.readCapped(it) }
@@ -130,6 +133,12 @@ class SettingsActivity : AppCompatActivity() {
             }
         }.start()
     }
+
+    private fun displayName(uri: Uri): String? = runCatching {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    }.getOrNull()?.takeIf { it.isNotBlank() }
 
     /** Detect the format, convert and merge into the editors. Returns false when nothing was usable. */
     private fun applyImport(source: String, text: String): Boolean {
